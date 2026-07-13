@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bukhari Thangal Seminar | Registration</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#F5F4F0', // Cream/Off-white
+                            dark: '#0A261D',  // Deep Emerald/Forest
+                            accent: '#C5A861', // Soft Gold
+                            muted: '#83958F'
+                        }
+                    },
+                    boxShadow: {
+                        'elegant': '0 20px 40px -15px rgba(10, 38, 29, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F5F4F0;
+            color: #0A261D;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Floating Label Magic */
+        .relative-input { position: relative; }
+        
+        .floating-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1.5px solid #d1d5db;
+            background-color: transparent;
+            padding: 1rem 0 0.5rem 0;
+            font-size: 1rem;
+            color: #0A261D;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .floating-input:focus {
+            border-bottom-color: #0A261D;
+        }
+
+        .floating-label {
+            position: absolute;
+            left: 0;
+            top: 1.25rem;
+            font-size: 1rem;
+            color: #83958F;
+            pointer-events: none;
+            transition: 0.2s ease all;
+            transform-origin: left top;
+        }
+
+        .floating-input:focus ~ .floating-label,
+        .floating-input:not(:placeholder-shown) ~ .floating-label {
+            transform: translateY(-1.2rem) scale(0.75);
+            color: #0A261D;
+            font-weight: 500;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast-enter {
+            animation: slideInBottom 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .toast-leave {
+            animation: slideOutBottom 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideInBottom {
+            from { opacity: 0; transform: translateY(100%) translateX(-50%); }
+            to { opacity: 1; transform: translateY(0) translateX(-50%); }
+        }
+        @keyframes slideOutBottom {
+            from { opacity: 1; transform: translateY(0) translateX(-50%); }
+            to { opacity: 0; transform: translateY(100%) translateX(-50%); }
+        }
+
+        .loader {
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        .loader-dark {
+            border: 2px solid rgba(10,38,29,0.1);
+            border-top: 2px solid #0A261D;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Hide Number Spinners */
+        input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden selection:bg-brand-accent selection:text-white">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 bg-brand-dark z-[100] flex flex-col items-center justify-center transition-opacity duration-700 ease-in-out">
+        <div class="relative flex flex-col items-center text-center">
+            <!-- Glowing background aura -->
+            <div class="absolute w-64 h-64 bg-brand-accent/15 rounded-full blur-3xl -translate-y-1/4"></div>
+            
+            <div class="relative z-10 flex flex-col items-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-brand-accent/20 text-brand-accent bg-brand-dark mb-6 animate-pulse">
+                    <i class="ph ph-books text-3xl"></i>
+                </div>
+                
+                <h1 class="font-serif text-3xl text-brand-light tracking-wide mb-2">Bukhari Seminar</h1>
+                <p class="text-brand-accent text-sm tracking-wider font-light uppercase opacity-80">DNIC Vallappuzha</p>
+                
+                <!-- Elegant line loader -->
+                <div class="w-32 h-0.5 bg-brand-light/10 mt-8 rounded-full overflow-hidden relative">
+                    <div class="absolute top-0 bottom-0 left-0 bg-brand-accent rounded-full animate-[loading_1.5s_infinite_ease-in-out] w-1/2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+    <div class="w-full lg:w-[45%] bg-brand-dark text-brand-light p-8 lg:p-16 xl:p-24 flex flex-col justify-between relative overflow-hidden shrink-0 min-h-[30vh] lg:min-h-screen">
+        <!-- Abstract BG Decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4"></div>
+
+        <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-brand-accent/30 text-brand-accent mb-8">
+                <i class="ph ph-books text-2xl"></i>
+            </div>
+            
+            <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl leading-tight mb-6">
+                Bukhari Thangal<br>
+                <span class="text-brand-accent italic">Seminar</span> 2026.
+            </h1>
+            <p class="text-brand-muted text-lg font-light max-w-md">
+                An exclusive gathering of minds. Register your presence for a session of profound knowledge sharing.
+            </p>
+        </div>
+
+        <div class="relative z-10 mt-12 lg:mt-0 flex items-center justify-between">
+            <div class="text-sm text-brand-muted">
+                <p>Limited Seating.</p>
+                <p>Prior Registration Required.</p>
+            </div>
+            
+            <button onclick="switchView('admin-login')" class="text-[10px] text-brand-muted/20 hover:text-brand-muted/80 transition-colors flex items-center gap-1 font-light self-end pb-1" title="Portal">
+                <i class="ph ph-shield-keyhole text-xs"></i>
+                <span>Portal</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="w-full lg:w-[55%] flex items-center justify-center p-6 lg:p-16 relative">
+        <div id="view-container" class="w-full max-w-md relative">
+
+            <div id="view-register" class="w-full">
+                <div class="flex items-center justify-between mb-10 fade-in-up" style="animation-delay: 0.1s">
+                    <h2 class="text-2xl font-semibold tracking-tight">Register</h2>
+                    
+                    <!-- Dynamic Slot Counter -->
+                    <div id="slot-badge" class="flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-dark/10 bg-white/50 backdrop-blur-sm text-sm">
+                        <div id="slot-dot" class="w-1.5 h-1.5 rounded-full bg-brand-dark"></div>
+                        <span id="slot-text" class="font-medium text-brand-dark">Loading...</span>
+                    </div>
+                </div>
+
+                <form id="registration-form" class="space-y-8 fade-in-up" style="animation-delay: 0.2s">
+                    
+                    <div class="relative-input">
+                        <input type="text" id="name" required placeholder=" " class="floating-input">
+                        <label class="floating-label">Full Name</label>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div class="relative-input">
+                            <input type="text" id="college" required placeholder=" " class="floating-input">
+                            <label class="floating-label">Institution / College</label>
+                        </div>
+                        <div class="relative-input">
+                            <input type="text" id="class_year" required placeholder=" " class="floating-input">
+                            <label class="floating-label">Class / Year</label>
+                        </div>
+                    </div>
+
+                    <div class="relative-input">
+                        <input type="tel" id="phone" required placeholder=" " class="floating-input">
+                        <label class="floating-label">Phone Number</label>
+                    </div>
+
+                    <div class="relative-input">
+                        <div class="absolute right-0 top-2 flex items-center gap-2 z-10">
+                            <label class="text-xs text-brand-muted cursor-pointer hover:text-brand-dark transition-colors flex items-center gap-1.5">
+                                <input type="checkbox" id="same-as-phone" class="accent-brand-dark cursor-pointer w-3.5 h-3.5">
+                                Same as Phone
+                            </label>
+                        </div>
+                        <input type="tel" id="whatsapp" required placeholder=" " class="floating-input">
+                        <label class="floating-label">WhatsApp Number</label>
+                    </div>
+
+                    <button type="submit" id="submit-btn" disabled class="w-full mt-4 py-4 rounded-full bg-brand-dark text-white font-medium hover:bg-black transition-all shadow-elegant flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group">
+                        <span id="submit-text">Secure My Seat</span>
+                        <i class="ph ph-arrow-right transition-transform group-hover:translate-x-1"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="view-success" class="hidden w-full text-center">
+                <div class="w-24 h-24 mx-auto mb-8 rounded-full border border-brand-accent/30 flex items-center justify-center text-brand-accent bg-white shadow-elegant">
+                    <i class="ph ph-check text-4xl"></i>
+                </div>
+                <h2 class="font-serif text-3xl mb-4">Registration Complete</h2>
+                <p class="text-brand-muted mb-10 max-w-sm mx-auto leading-relaxed">
+                    Your presence is confirmed for the seminar. We will communicate further details via WhatsApp.
+                </p>
+                <button onclick="switchView('register')" class="text-brand-dark font-medium border-b border-brand-dark pb-0.5 hover:text-brand-accent hover:border-brand-accent transition-colors">
+                    Register another participant
+                </button>
+            </div>
+
+            <div id="view-admin-login" class="hidden w-full">
+                <div class="mb-10">
+                    <button onclick="switchView('register')" class="text-brand-muted hover:text-brand-dark flex items-center gap-1 text-sm mb-6 transition-colors">
+                        <i class="ph ph-arrow-left"></i> Back
+                    </button>
+                    <h2 class="font-serif text-3xl mb-2">Admin Access</h2>
+                    <p class="text-brand-muted">Enter your security passkey to continue.</p>
+                </div>
+                
+                <form id="admin-login-form" class="space-y-8">
+                    <div class="relative-input">
+                        <input type="password" id="passkey" required placeholder=" " class="floating-input tracking-[0.2em] font-medium">
+                        <label class="floating-label">Passkey</label>
+                    </div>
+                    <button type="submit" id="admin-login-btn" class="w-full py-4 rounded-full bg-brand-dark text-white font-medium hover:bg-black transition-all shadow-elegant flex items-center justify-center gap-2">
+                        Authenticate
+                    </button>
+                </form>
+            </div>
+
+            <div id="view-admin-dashboard" class="hidden w-full max-w-2xl -mx-4 sm:mx-0">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 px-4 sm:px-0">
+                    <div>
+                        <h2 class="font-serif text-3xl mb-1">Participants</h2>
+                        <p class="text-brand-muted text-sm"><span id="admin-count" class="font-semibold text-brand-dark">0</span> out of <span id="admin-total-slots">15</span> seats filled</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="downloadCSV()" class="px-4 py-2 rounded-full border border-brand-dark/20 text-brand-dark text-sm font-medium hover:bg-brand-dark/5 transition-colors flex items-center gap-2">
+                            <i class="ph ph-download-simple"></i> Export
+                        </button>
+                        <button onclick="resetDatabaseConnection()" class="w-10 h-10 rounded-full border border-brand-dark/20 text-brand-dark flex items-center justify-center hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors" title="Disconnect Database">
+                            <i class="ph ph-database"></i>
+                        </button>
+                        <button onclick="logoutAdmin()" class="w-10 h-10 rounded-full border border-brand-dark/20 text-brand-dark flex items-center justify-center hover:bg-brand-dark/5 transition-colors" title="Lock">
+                            <i class="ph ph-lock-key"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slot Customization Widget -->
+                <div class="mx-4 sm:mx-0 mb-6 p-4 rounded-2xl bg-white border border-brand-dark/5 shadow-sm flex items-center justify-between">
+                    <div>
+                        <h3 class="font-medium text-sm">Total Capacity</h3>
+                        <p class="text-xs text-brand-muted">Adjust total available slots</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="config-slots-input" class="w-16 px-2 py-1.5 bg-brand-light rounded border border-brand-dark/10 text-center text-sm font-medium outline-none focus:border-brand-dark">
+                        <button onclick="saveSlotConfig()" id="save-slots-btn" class="px-3 py-1.5 bg-brand-dark text-white text-xs font-medium rounded hover:bg-black transition-colors">
+                            Update
+                        </button>
+                    </div>
+                </div>
+
+                <!-- List Container -->
+                <div class="px-4 sm:px-0 max-h-[50vh] overflow-y-auto">
+                    <div class="space-y-3" id="participants-list">
+                        <!-- Items injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firebase Setup Screen -->
+            <div id="view-firebase-setup" class="hidden w-full">
+                <div class="mb-8">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-brand-accent/30 text-brand-accent mb-6 bg-white/50">
+                        <i class="ph ph-database text-2xl"></i>
+                    </div>
+                    <h2 class="font-serif text-3xl mb-2">Connect Firebase</h2>
+                    <p class="text-brand-muted text-sm leading-relaxed">
+                        To run the seminar registration system, please paste your Firebase Web App configuration object.
+                    </p>
+                </div>
+                
+                <form id="firebase-setup-form" class="space-y-6">
+                    <div class="relative-input">
+                        <textarea id="firebase-config-json" required rows="8" class="w-full p-4 rounded-xl border border-brand-dark/10 bg-white/50 font-mono text-xs focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none resize-none transition-all placeholder:text-brand-muted/50" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "your-project.firebaseapp.com",
+  "projectId": "your-project",
+  "storageBucket": "your-project.firebasestorage.app",
+  "messagingSenderId": "...",
+  "appId": "..."
+}'></textarea>
+                    </div>
+                    
+                    <div class="p-3 bg-amber-50 border border-amber-200/50 rounded-xl flex gap-3 text-xs text-amber-800">
+                        <i class="ph ph-info text-base shrink-0 mt-0.5"></i>
+                        <p>You can find this configuration in your Firebase Console under Project Settings > General > Your Apps > SDK setup and configuration (Web App).</p>
+                    </div>
+
+                    <button type="submit" id="save-config-btn" class="w-full py-4 rounded-full bg-brand-dark text-white font-medium hover:bg-black transition-all shadow-elegant flex items-center justify-center gap-2">
+                        Connect Database
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getDatabase, ref, get, set, update, onValue, push, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        // ============================================================================
+        // 🛑 YOUR FIREBASE CREDENTIALS GO HERE 🛑
+        // Replace these placeholder values with your actual Firebase config object.
+        // You can find this in your Firebase Console > Project Settings.
+        // ============================================================================
+        const YOUR_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCU0__nPILJvGUe6Dc5DZrr-4vhdllNXyM",
+            authDomain: "bukhari-bc166.firebaseapp.com",
+            databaseURL: "https://bukhari-bc166-default-rtdb.firebaseio.com",
+            projectId: "bukhari-bc166",
+            storageBucket: "bukhari-bc166.firebasestorage.app",
+            messagingSenderId: "530829997293",
+            appId: "1:530829997293:web:e163e2fd47b11c2049c8e4",
+            measurementId: "G-ZGG3SKXDYS"
+        };
+
+        // Environment Setup (Handles both your live config and this preview environment)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bukhari-seminar-pro';
+        
+        // Helper to check if a config is just placeholders
+        function isPlaceholderConfig(config) {
+            return !config || 
+                   !config.apiKey || 
+                   config.apiKey === "YOUR_API_KEY_HERE" || 
+                   config.apiKey.includes("YOUR_") ||
+                   !config.projectId || 
+                   config.projectId === "YOUR_PROJECT_ID";
+        }
+
+        // Determine firebase config
+        let resolvedConfig = null;
+        if (typeof __firebase_config !== 'undefined') {
+            resolvedConfig = JSON.parse(__firebase_config);
+        } else {
+            const saved = localStorage.getItem('bukhari_firebase_config');
+            if (saved) {
+                try {
+                    resolvedConfig = JSON.parse(saved);
+                } catch (e) {
+                    console.error("Error parsing saved config:", e);
+                }
+            }
+            if (isPlaceholderConfig(resolvedConfig)) {
+                if (!isPlaceholderConfig(YOUR_FIREBASE_CONFIG)) {
+                    resolvedConfig = YOUR_FIREBASE_CONFIG;
+                } else {
+                    resolvedConfig = null; // Needs setup
+                }
+            }
+        }
+
+        let app = null;
+        let auth = null;
+        let db = null;
+
+        // State
+        let MAX_SLOTS = 15; // Dynamically updated from DB
+        let currentSlotsFilled = 0;
+        let isAuthReady = false;
+        let allParticipantsData = [];
+        let configUnsubscribe = null;
+        let registrationsUnsubscribe = null;
+
+        // UI Elements
+        const ui = {
+            views: {
+                'register': document.getElementById('view-register'),
+                'success': document.getElementById('view-success'),
+                'admin-login': document.getElementById('view-admin-login'),
+                'admin-dashboard': document.getElementById('view-admin-dashboard'),
+                'firebase-setup': document.getElementById('view-firebase-setup'),
+            },
+            form: document.getElementById('registration-form'),
+            sameAsPhone: document.getElementById('same-as-phone'),
+            phone: document.getElementById('phone'),
+            whatsapp: document.getElementById('whatsapp'),
+            submitBtn: document.getElementById('submit-btn'),
+            submitText: document.getElementById('submit-text'),
+            slotBadge: document.getElementById('slot-badge'),
+            slotDot: document.getElementById('slot-dot'),
+            slotText: document.getElementById('slot-text'),
+            adminCount: document.getElementById('admin-count'),
+            adminTotalSlots: document.getElementById('admin-total-slots'),
+            configSlotsInput: document.getElementById('config-slots-input'),
+            participantsList: document.getElementById('participants-list')
+        };
+
+        // --- Utility Functions ---
+        window.showToast = (message, type = 'success') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const isSuccess = type === 'success';
+            const colors = isSuccess ? 'bg-white border-brand-dark/10 text-brand-dark' : 'bg-red-50 border-red-200 text-red-900';
+            const icon = isSuccess ? 'ph-check-circle text-brand-accent' : 'ph-warning-circle text-red-500';
+
+            toast.className = `flex items-center gap-3 px-5 py-4 rounded-xl border shadow-elegant toast-enter pointer-events-auto ${colors}`;
+            toast.innerHTML = `
+                <i class="ph ${icon} text-xl"></i>
+                <p class="text-sm font-medium tracking-wide">${message}</p>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.replace('toast-enter', 'toast-leave');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        };
+
+        window.switchView = (viewName) => {
+            // Adjust container width for dashboard
+            const container = document.getElementById('view-container');
+            if (viewName === 'admin-dashboard') {
+                container.classList.replace('max-w-md', 'max-w-2xl');
+            } else {
+                container.classList.replace('max-w-2xl', 'max-w-md');
+            }
+
+            // Reset animations
+            Object.values(ui.views).forEach(el => {
+                el.classList.add('hidden');
+                const animatedChildren = el.querySelectorAll('.fade-in-up');
+                animatedChildren.forEach(child => {
+                    child.style.animation = 'none';
+                    child.offsetHeight; // trigger reflow
+                    child.style.animation = null; 
+                });
+            });
+            
+            ui.views[viewName].classList.remove('hidden');
+        };
+
+        // --- Form UX Logic ---
+        ui.sameAsPhone.addEventListener('change', (e) => {
+            if(e.target.checked) {
+                ui.whatsapp.value = ui.phone.value;
+                ui.whatsapp.readOnly = true;
+                ui.whatsapp.classList.add('text-brand-muted');
+                // Trigger focus/blur to handle floating label
+                ui.whatsapp.focus();
+                ui.whatsapp.blur();
+            } else {
+                ui.whatsapp.readOnly = false;
+                ui.whatsapp.classList.remove('text-brand-muted');
+            }
+        });
+
+        ui.phone.addEventListener('input', () => {
+            if(ui.sameAsPhone.checked) {
+                ui.whatsapp.value = ui.phone.value;
+            }
+        });
+
+        // --- STREAMING_CHUNK:Real-time State Handlers ---
+        
+        const updateSlotUI = () => {
+            if (!isAuthReady) return;
+            
+            const remaining = MAX_SLOTS - currentSlotsFilled;
+            
+            // Update Admin Panel UI if visible
+            ui.adminTotalSlots.textContent = MAX_SLOTS;
+            
+            if (remaining <= 0) {
+                ui.slotText.textContent = "Fully Booked";
+                ui.slotDot.className = "w-1.5 h-1.5 rounded-full bg-red-500";
+                
+                ui.submitBtn.disabled = true;
+                ui.submitText.textContent = "Registrations Closed";
+            } else {
+                ui.slotText.textContent = `${remaining} seat${remaining === 1 ? '' : 's'} remaining`;
+                
+                if (remaining <= 3) {
+                    ui.slotDot.className = "w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse";
+                } else {
+                    ui.slotDot.className = "w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse";
+                }
+                
+                ui.submitBtn.disabled = false;
+                ui.submitText.textContent = "Secure My Seat";
+            }
+        };
+
+        const renderParticipantsList = () => {
+            ui.adminCount.textContent = allParticipantsData.length;
+            
+            if (allParticipantsData.length === 0) {
+                ui.participantsList.innerHTML = `<div class="text-center py-10 text-brand-muted text-sm border border-dashed border-brand-dark/20 rounded-2xl">No registrations yet.</div>`;
+                return;
+            }
+
+            ui.participantsList.innerHTML = allParticipantsData.map((p, index) => `
+                <div class="p-5 rounded-2xl bg-white border border-brand-dark/5 hover:border-brand-dark/20 transition-colors flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center group shadow-sm">
+                    <div class="flex items-center gap-4 w-full sm:w-auto">
+                        <div class="w-8 h-8 rounded-full bg-brand-light text-brand-dark flex items-center justify-center font-medium text-xs shrink-0 border border-brand-dark/10">
+                            ${index + 1}
+                        </div>
+                        <div class="overflow-hidden">
+                            <h3 class="font-semibold text-brand-dark truncate">${p.name}</h3>
+                            <p class="text-xs text-brand-muted truncate mt-0.5">${p.college} &bull; ${p.class_year}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <a href="tel:${p.phone}" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-brand-light hover:bg-brand-dark/5 text-brand-dark text-xs font-medium transition-colors">
+                            <i class="ph ph-phone"></i>
+                        </a>
+                        <a href="https://wa.me/${p.whatsapp.replace(/[^0-9]/g, '')}" target="_blank" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#075E54] text-xs font-medium transition-colors">
+                            <i class="ph ph-whatsapp-logo"></i> Message
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.saveSlotConfig = async () => {
+            const btn = document.getElementById('save-slots-btn');
+            const newTotal = parseInt(ui.configSlotsInput.value);
+            
+            if (isNaN(newTotal) || newTotal < 1) {
+                showToast("Please enter a valid number", "error");
+                return;
+            }
+
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<div class="loader loader-dark"></div>`;
+            btn.disabled = true;
+
+            try {
+                const configRef = ref(db, `artifacts/${appId}/public/data/config/admin_settings`);
+                await update(configRef, { totalSlots: newTotal });
+                showToast(`Capacity updated to ${newTotal}`);
+            } catch (error) {
+                console.error("Config update error", error);
+                showToast("Failed to update capacity", "error");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        };
+
+        // --- Splash Screen Controller ---
+        let configLoaded = false;
+        let registrationsLoaded = false;
+
+        const hideSplashScreen = () => {
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                splash.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => splash.remove(), 700);
+            }
+        };
+
+        const checkDataLoaded = () => {
+            if (configLoaded && registrationsLoaded) {
+                hideSplashScreen();
+            }
+        };
+
+        // --- Core Application Logic ---
+        const initApp = async () => {
+            if (!resolvedConfig) {
+                switchView('firebase-setup');
+                hideSplashScreen();
+                return;
+            }
+
+            try {
+                // If config was updated, unsubscribe from old listeners first
+                if (configUnsubscribe) { configUnsubscribe(); configUnsubscribe = null; }
+                if (registrationsUnsubscribe) { registrationsUnsubscribe(); registrationsUnsubscribe = null; }
+
+                app = initializeApp(resolvedConfig);
+                auth = getAuth(app);
+                db = getDatabase(app);
+
+                if (typeof __initial_auth_token !== 'undefined') {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    try {
+                        await signInAnonymously(auth);
+                    } catch (authError) {
+                        console.warn("Anonymous auth failed:", authError);
+                        if (authError.code === 'auth/configuration-not-found' || authError.message.includes('configuration-not-found')) {
+                            showToast("Enable Anonymous Auth in Firebase Console > Authentication", "error");
+                        } else {
+                            throw authError;
+                        }
+                    }
+                }
+                isAuthReady = true;
+
+                // 1. Listen to Admin Settings (for Dynamic Slots)
+                const configRef = ref(db, `artifacts/${appId}/public/data/config/admin_settings`);
+                
+                // Initialize default if doesn't exist
+                const initialConfigCheck = await get(configRef);
+                if (!initialConfigCheck.exists()) {
+                    await set(configRef, { passkey: "bukhari2026", totalSlots: 15 });
+                }
+
+                configUnsubscribe = onValue(configRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.val();
+                        if (data.totalSlots) {
+                            MAX_SLOTS = parseInt(data.totalSlots);
+                            ui.configSlotsInput.value = MAX_SLOTS; // Update input field
+                            updateSlotUI();
+                        }
+                    }
+                    if (!configLoaded) {
+                        configLoaded = true;
+                        checkDataLoaded();
+                    }
+                });
+
+                // 2. Listen to Registrations
+                const regsRef = ref(db, `artifacts/${appId}/public/data/registrations`);
+                registrationsUnsubscribe = onValue(regsRef, (snapshot) => {
+                    const data = [];
+                    if (snapshot.exists()) {
+                        snapshot.forEach(childSnap => {
+                            data.push({ id: childSnap.key, ...childSnap.val() });
+                        });
+                    }
+                    
+                    data.sort((a, b) => {
+                        const timeA = a.timestamp || 0;
+                        const timeB = b.timestamp || 0;
+                        return timeA - timeB; 
+                    });
+
+                    allParticipantsData = data;
+                    currentSlotsFilled = data.length;
+                    
+                    updateSlotUI();
+                    
+                    if(!ui.views['admin-dashboard'].classList.contains('hidden')) {
+                        renderParticipantsList();
+                    }
+
+                    if (!registrationsLoaded) {
+                        registrationsLoaded = true;
+                        checkDataLoaded();
+                    }
+                }, (error) => {
+                    console.error("Data Sync Error:", error);
+                    if (!registrationsLoaded) {
+                        registrationsLoaded = true;
+                        checkDataLoaded();
+                    }
+                });
+
+                // If currently showing setup page, redirect to registration
+                if (!ui.views['firebase-setup'].classList.contains('hidden')) {
+                    switchView('register');
+                }
+
+            } catch (error) {
+                console.error("Init Error:", error);
+                ui.slotText.textContent = "Offline Mode";
+                hideSplashScreen();
+
+                // If config issue, show details and clear invalid localStorage config
+                const isAuthError = error.message && (
+                    error.message.includes("api-key-not-valid") || 
+                    error.message.includes("invalid-api-key") ||
+                    error.message.includes("auth/invalid-credential") ||
+                    error.message.includes("auth/api-key-not-valid")
+                );
+
+                if (isAuthError && typeof __firebase_config === 'undefined') {
+                    showToast("Invalid Firebase Credentials", "error");
+                    localStorage.removeItem('bukhari_firebase_config');
+                    resolvedConfig = null;
+                    switchView('firebase-setup');
+                }
+            }
+        };
+
+        // Event Listeners
+        ui.form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!isAuthReady || currentSlotsFilled >= MAX_SLOTS) return;
+
+            const btnHTML = ui.submitBtn.innerHTML;
+            ui.submitBtn.disabled = true;
+            ui.submitBtn.innerHTML = `<div class="loader"></div>`;
+
+            try {
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    college: document.getElementById('college').value.trim(),
+                    class_year: document.getElementById('class_year').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    whatsapp: document.getElementById('whatsapp').value.trim(),
+                    timestamp: serverTimestamp()
+                };
+
+                const regsRef = ref(db, `artifacts/${appId}/public/data/registrations`);
+                
+                const result = await runTransaction(regsRef, (currentRegistrations) => {
+                    const regs = currentRegistrations || {};
+                    const count = Object.keys(regs).length;
+                    
+                    if (count >= MAX_SLOTS) {
+                        return; // Abort transaction
+                    }
+                    
+                    // Generate unique key client-side
+                    const newRegId = push(regsRef).key;
+                    regs[newRegId] = formData;
+                    return regs;
+                });
+
+                if (result.committed) {
+                    ui.form.reset();
+                    ui.sameAsPhone.checked = false;
+                    ui.sameAsPhone.dispatchEvent(new Event('change'));
+                    
+                    switchView('success');
+                } else {
+                    showToast("Sorry, the remaining seats were just filled by another user.", "error");
+                    ui.submitBtn.disabled = false;
+                    ui.submitBtn.innerHTML = btnHTML;
+                }
+                
+            } catch (error) {
+                console.error("Registration transaction error:", error);
+                showToast("Registration failed. Try again.", "error");
+                ui.submitBtn.disabled = false;
+                ui.submitBtn.innerHTML = btnHTML;
+            }
+        });
+
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('admin-login-btn');
+            const passkeyInput = document.getElementById('passkey');
+            
+            btn.innerHTML = `<div class="loader"></div>`;
+            btn.disabled = true;
+
+            try {
+                const configRef = ref(db, `artifacts/${appId}/public/data/config/admin_settings`);
+                const configSnap = await get(configRef);
+                
+                if (configSnap.exists() && configSnap.val().passkey === passkeyInput.value) {
+                    passkeyInput.value = ''; // clear
+                    renderParticipantsList();
+                    switchView('admin-dashboard');
+                } else {
+                    showToast("Incorrect Passkey", "error");
+                    passkeyInput.value = '';
+                }
+            } catch (error) {
+                showToast("Verification error", "error");
+            } finally {
+                btn.innerHTML = 'Authenticate';
+                btn.disabled = false;
+            }
+        });
+
+        window.logoutAdmin = () => {
+            switchView('register');
+            showToast("Session Locked");
+        };
+
+        window.resetDatabaseConnection = () => {
+            if (confirm("Are you sure you want to disconnect from this Firebase database? This will clear the configuration stored in this browser.")) {
+                localStorage.removeItem('bukhari_firebase_config');
+                location.reload();
+            }
+        };
+
+        // Firebase Configuration Setup Listener
+        document.getElementById('firebase-setup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const configText = document.getElementById('firebase-config-json').value.trim();
+            const btn = document.getElementById('save-config-btn');
+            
+            try {
+                let parsedConfig = {};
+                // Try parse as direct JSON
+                try {
+                    parsedConfig = JSON.parse(configText);
+                } catch (jsonErr) {
+                    // Try evaluating as a JS object block in case they pasted standard JS config
+                    try {
+                        const cleanJS = configText
+                            .replace(/const\s+\w+\s*=\s*/, '')
+                            .replace(/let\s+\w+\s*=\s*/, '')
+                            .replace(/var\s+\w+\s*=\s*/, '')
+                            .trim();
+                        const parseJS = new Function(`return ${cleanJS};`);
+                        parsedConfig = parseJS();
+                    } catch (jsErr) {
+                        throw new Error("Invalid format. Please paste a valid JSON or JS object config.");
+                    }
+                }
+                
+                if (isPlaceholderConfig(parsedConfig)) {
+                    throw new Error("This appears to be a placeholder configuration. Please provide a valid Firebase configuration.");
+                }
+
+                btn.innerHTML = `<div class="loader"></div>`;
+                btn.disabled = true;
+
+                // Save configuration
+                localStorage.setItem('bukhari_firebase_config', JSON.stringify(parsedConfig));
+                resolvedConfig = parsedConfig;
+
+                // Re-initialize app
+                setTimeout(async () => {
+                    await initApp();
+                    btn.innerHTML = 'Connect Database';
+                    btn.disabled = false;
+                }, 500);
+
+            } catch (err) {
+                showToast(err.message || "Failed to parse Firebase configuration", "error");
+                btn.innerHTML = 'Connect Database';
+                btn.disabled = false;
+            }
+        });
+
+        window.downloadCSV = () => {
+            if(allParticipantsData.length === 0) return showToast("No data to export", "error");
+            
+            const headers = ["Sl No", "Name", "College", "Class", "Phone", "WhatsApp", "Registered At"];
+            const rows = allParticipantsData.map((p, i) => [
+                i + 1, `"${p.name}"`, `"${p.college}"`, `"${p.class_year}"`, 
+                `"${p.phone}"`, `"${p.whatsapp}"`,
+                `"${p.timestamp ? new Date(p.timestamp).toLocaleString() : ''}"`
+            ]);
+            
+            const csvContent = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "Bukhari_Seminar_Participants.csv";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        // Run
+        initApp();
+    </script>
+</body>
+</html>
